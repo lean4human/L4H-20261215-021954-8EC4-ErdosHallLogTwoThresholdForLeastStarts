@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0e88e9f2a7a08ff3cf79994469e8741df95d81a2313626c198646d161062a833",
-      "source": {
-        "revision": "d09e1b82ecacee593ef4b929d3c10a645d550717",
-        "path": "README.md",
-        "sha256": "3ae3e7a7dadb3c6544b7c402301b0549645789e852297e7cb4d19b453801e62a",
-        "authors": [
-          "Paul Erdős",
-          "Richard R. Hall"
-        ],
-        "locator": "第 2 节，印本第 481 页，定理 3 后的加强猜想。",
-        "prior_credit": "Erdős 和 Hall 提出大 O 加强猜想。Mira Leung 形式化证明三分之二指数处的下界并否证小 o 表述。取三分之二与二的自然对数之间的指数即可否证原刊加强猜想。"
-      },
       "reading": {
         "en": {
           "statement": "For positive integers $k,n$, let $t_k(n)$ be the least positive integer $m$ for which\n$$\nn\\mid\\prod_{j=0}^{k-1}(m+j).\n$$\n\nFor a real cutoff $x\\ge 1$, write $S_k(x)=\\sum_{1\\le n\\le x}t_k(n)$, with integer $n$.\n\nIs it true that for every fixed real $\\alpha<\\log 2$,\n$$\n\\frac{S_2(x)}{x}=O\\!\\left(\\frac{x}{(\\log x)^\\alpha}\\right)\n\\quad\\text{as }x\\to+\\infty?\n$$",
@@ -36,7 +23,44 @@
           "title": "埃尔德什–霍尔关于二的自然对数以下所有对数节省指数的猜想（E394）",
           "value": "它明确原刊所猜测的对数节省指数范围，并固定下界所能否证的全称量词。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n=1 时最小起点是 1。整数截点包含右端点，非整数截点取整。x=1 或更小的值对 atTop 无影响。α=ln 2 严格排除，α≤0 自动满足。",
+        "correspondence": {
+          "conclusion": "Target.lean 第 12–14 行断言 S₂(x)=O(x²/(ln x)^α)。x 在 atTop 上最终为正，把平均值上界乘以或除以 x 得到双向等价。",
+          "correspondence": "冻结稿第 3–24、40–57 行和同 revision 的英文、中文 statement 与 assumptions 相符。对应的 tₖ、求和、严格指数界、渐近方向和大 O 均已按文本与同版 KaTeX 输出核对。",
+          "definitions": "页首定义的 tₖ(n) 由最小正起点与 k 个连续因子构成。Target.lean 第 6–10 行以自然数下确界和 Icc 1 ⌊x⌋₊ 部分和逐项对应。",
+          "hypotheses": "每个固定实指数 α 严格小于 ln 2。x 趋向正无穷。对 α≤0，t₂(n)≤n 直接给出相应上界，故把原句承接的正指数范围延伸至全实数下半区间保持等价。",
+          "reviewer": "site-review-AWannnbIwYQI3Puu8S1xA44Dk3CqTe3wzKuyANhbYoM",
+          "scope": "本次只审批定理 3 后针对所有指数的加强猜想。原刊存在性猜想、式（3）、阶乘问题分别有自己的量词和依据。来源和数学对应属静态评审，题仓 CI 负责 Lean 判定。",
+          "source_statement": "ErHa78 第 2 节，印本第 481 页（PDF 第 3 页），定理 3 后第一段中从 “indeed it is likely” 到 “will do” 的加强猜想。该句沿用定理左端的 t₂ 平均值与 Vinogradov 上界记号。"
+        },
+        "dependencies": "冻结目标只导入 Mathlib，使用自然数下确界、有限区间、实数幂和 Filter.atTop 上的 Asymptotics。数学对应以 ErHa78 页首及定理 3 后原句为准。",
+        "domains": "k 与 n 在原刊定义中为正整数。Lean 辅助定义用自然数，目标只用 k=2 和 1≤n≤⌊x⌋₊。x、α 取实数，log 为自然对数。",
+        "evidence": {
+          "audit_sha256": "c0b030b78c922c0da09bdad5a5b21d627cbcaec751ca60c4446471ef9572e6df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b2a26f199f04d47aff1eb3ef7c27ef28fb2ef67cdf439f599b90c84f98e766b"
+        },
+        "nonvacuity": "对正 k,n 可取 m=n，因 j=0 项是 n。实数截点至少为 1 时求和包含 n=1，且 0、2/3 及两者以上至 ln 2 之间的适当指数确实可取。",
+        "preparer": "site-publication-d09e1b82ecacee593ef4b929d3c10a645d550717",
+        "reviewer": "site-review-AWannnbIwYQI3Puu8S1xA44Dk3CqTe3wzKuyANhbYoM",
+        "source_sha256": "3ae3e7a7dadb3c6544b7c402301b0549645789e852297e7cb4d19b453801e62a",
+        "target_digest": "0e88e9f2a7a08ff3cf79994469e8741df95d81a2313626c198646d161062a833"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Richard R. Hall"
+        ],
+        "locator": "第 2 节，印本第 481 页，定理 3 后的加强猜想。",
+        "path": "README.md",
+        "prior_credit": "Erdős 和 Hall 提出大 O 加强猜想。Mira Leung 形式化证明三分之二指数处的下界并否证小 o 表述。取三分之二与二的自然对数之间的指数即可否证原刊加强猜想。",
+        "revision": "d09e1b82ecacee593ef4b929d3c10a645d550717",
+        "sha256": "3ae3e7a7dadb3c6544b7c402301b0549645789e852297e7cb4d19b453801e62a"
+      },
+      "state": "ready",
+      "target_digest": "0e88e9f2a7a08ff3cf79994469e8741df95d81a2313626c198646d161062a833"
     }
   }
 }

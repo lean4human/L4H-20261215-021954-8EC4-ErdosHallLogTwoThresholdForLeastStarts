@@ -13,7 +13,7 @@ private theorem logScale_isLittleO {a b : ℝ} (hab : a < b) :
     have hlog : 0 < Real.log x := Real.log_pos hx
     exact fun hz => ((div_pos (pow_pos hx0 2) (Real.rpow_pos_of_pos hlog a)).ne' hz).elim
   · have hlim : Tendsto (fun x : ℝ ↦ (Real.log x) ^ (-(b - a))) atTop (𝓝 0) :=
-      (Real.tendsto_rpow_neg_atTop (sub_pos.mpr hab)).comp Real.tendsto_log_atTop
+      (_root_.tendsto_rpow_neg_atTop (sub_pos.mpr hab)).comp Real.tendsto_log_atTop
     refine hlim.congr' ?_
     filter_upwards [eventually_gt_atTop (1 : ℝ)] with x hx
     have hx0 : 0 < x := zero_lt_one.trans hx

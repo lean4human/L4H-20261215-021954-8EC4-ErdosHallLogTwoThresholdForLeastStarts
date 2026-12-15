@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 时 m=1 立即可行。辅助定义在 k=0 或 n=0 的行为对冻结目标没有影响。",
+      "clause": "positive-start",
+      "conclusion": "对这些输入，下确界等于最小可行的正起点，对应原刊页首 tₖ(n) 和双语乘积整除公式。",
+      "definitions": "Target.lean 第 6–7 行的 sInf 取满足 0<m 与整除条件的自然数下确界。range k 恰包含从 0 到 k−1 的偏移量。",
+      "dependencies": "原刊第 481 页首行公式、冻结稿第 5–8、42–45 行、Target.lean 第 6–7 行及固定索引 Lean 第 38–42 行互相印证。",
+      "hypotheses": "正性同时用于 m、k、n。m 的正性写入集合，k=2 来自目标，n≥1 由求和下界提供。",
+      "nonvacuity": "m=n 是明确见证。k≥1 时乘积含 j=0 项 n，因此定义集合非空，且 tₖ(n)≤n。",
+      "quantifiers": "原刊定义对正整数 k,n 给出唯一最小 m。冻结目标把 k 固定为 2，n 遍历部分和中的正整数。",
+      "scope_and_credit": "最小正起点的定义来自 Paul Erdős 与 Richard R. Hall 的原刊，后续 Blair 与 Leung 源码使用同一定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x 为整数时包含 n=x，非整数时包含 n=⌊x⌋。即使按整数读原刊，Sₖ(x)=Sₖ(⌊x⌋)，两截点的目标尺度之比趋于 1。",
+      "clause": "partial-sum",
+      "conclusion": "Target.lean 第 9–10 行实现原刊平均值的分子。两语的 Sₖ(x) 具有相同上下界与被加项。",
+      "definitions": "对 x≥1，自然数区间 Icc 1 ⌊x⌋₊ 与正整数 1≤n≤x 一致。每个 tₖ(n) 先转换为实数再加总。",
+      "dependencies": "原刊定理 3 中 n≤x 的和、冻结稿第 10、47 行以及 Target.lean 第 9–10 行固定了范围和数域。",
+      "hypotheses": "Lean 的 x : ℝ 明定截点类型。atTop 可限制到 x≥1 的尾部，因而保留文稿的截点假设。",
+      "nonvacuity": "x≥1 时至少包含 tₖ(1)=1，因此正截点的和为正，公式涵盖整个尾部而非某条子序列。",
+      "quantifiers": "每个实截点 x≥1 对应有限个正整数 n。渐近断言要求逐个指数下所有充分大的 x 都满足界。",
+      "scope_and_credit": "Sₖ 为冻结稿给相同部分和取的名称。原刊定理和猜想都使用 k=2，式（3）另行比较相邻 k 的部分和。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "端点 α=ln 2 排除在外。指数 0 和负指数仍在范围内，且在 ln x≥1 时由 S₂(x)=O(x²) 自动得到。",
+      "clause": "all-fixed-exponents",
+      "conclusion": "所有允许指数的上界构成同一个全称命题。找到一个允许指数且相应比值无界，即否证该目标。",
+      "definitions": "Real.log 2 是自然对数。每个指数处的尺度为 gα(x)=x²/(ln x)^α，分母的幂取实指数。",
+      "dependencies": "依据原刊定理 3 后 “any fixed α<log 2” 的完整措辞及 Target.lean 第 13 行的实数全称量词。",
+      "hypotheses": "指数的唯一显式限制是严格小于 ln 2。若从原刊前一句继承 α>0，非正指数可用 t₂(n)≤n 补齐。",
+      "nonvacuity": "ln 2>2/3，可以取 α=(2/3+ln 2)/2。该指数处于原刊要求的范围并可用于检验否证。",
+      "quantifiers": "∀ α : ℝ, α < Real.log 2 → 对区间内每个固定实指数各自施加一个最终大 O 条件。",
+      "scope_and_credit": "本条是 Erdős 与 Hall 的加强猜想。Blair 在正指数 1/2048 处证明了存在性子问，Leung 的下界给出了加强猜想的否证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=1 处对数为零。文稿只在 x 趋向正无穷时提出上界，故令阈值大于 1 即可保留等价。",
+      "clause": "eventual-average-bound",
+      "conclusion": "将 S₂(x)/x≤C x/(ln x)^α 乘以 x 得 S₂(x)≤C gα(x)。把后式除以 x 恢复原刊平均值上界。",
+      "definitions": "令 gα(x)=x²/(ln x)^α。原刊平均值是 S₂(x)/x，印本用 ≪，两语用大 O，Lean 用 =O[atTop]。",
+      "dependencies": "印本第 481 页定理 3 后首段、冻结稿第 12–16、49–53 行以及 Target.lean 第 12–14 行。",
+      "hypotheses": "把截点限制到充分大的尾部即可令 x>1。此时 x 和 ln x 为正，实幂有通常的乘除性质。",
+      "nonvacuity": "x>1 时 gα(x)>0，且 x≥1 时 S₂(x)≥1。于是比值判据与渐近大 O 定义相符。",
+      "quantifiers": "每个已固定的 α 有自己的 C 和 X₀，使所有 x≥X₀ 的非负部分和满足 C 倍尺度的界。",
+      "scope_and_credit": "Leung 的 HallDisproof.lean 第 3073–3075 行下界使 S₂(x)/gα(x)≥(ln x)^(α−2/3)，用任意 2/3<α<ln 2 即得到此大 O 目标的否证。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在固定的同一指数处，小 o 失败可与大 O 成立并存。严格的开区间使任意所需 α 上方仍有可用 β。",
+      "clause": "log-and-dependent-constants",
+      "conclusion": "全称大 O 给出 S₂=O(gβ)，而 gβ/gα 趋于 0，所以每个所求 α 处均有 S₂=o(gα)。全称小 o 逐点推出全称大 O。",
+      "definitions": "Real.log 对应双语假设中的自然对数。固定 α 时 =O[atTop] 只要求单个最终界。",
+      "dependencies": "冻结稿第 24、57 行与 Target.lean 第 13–14 行固定常数顺序。固定上游第 98–107 行和 Palomar Solution.lean 第 28–32 行采用全称小 o。",
+      "hypotheses": "α<ln 2 时总能选择 α<β<ln 2。充分大 x 上 ln x>0，因而可以比较两种实幂尺度。",
+      "nonvacuity": "可以显式取 β=(α+ln 2)/2，商 (ln x)^(α−β) 在 x 趋向正无穷时趋于零。",
+      "quantifiers": "大 O 的常数与尾部阈值在选择 α 之后量化。全称指数范围中每个 α 都可独立选择这些量。",
+      "scope_and_credit": "ErHa78 原刊承接的是大 O。E394 索引及 Leung 登记采用全称小 o。全称等价和显式下界分别给出与本目标相符的否证推理。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b2a26f199f04d47aff1eb3ef7c27ef28fb2ef67cdf439f599b90c84f98e766b",
+  "repository": "lean4human/L4H-20261215-021954-8EC4-ErdosHallLogTwoThresholdForLeastStarts",
+  "reviewer_operation": "site-review-AWannnbIwYQI3Puu8S1xA44Dk3CqTe3wzKuyANhbYoM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "ErHa78 第 481 页页首定义 tₖ。定理 3 的左端是 S₂(x)/x，紧接段落先猜测存在固定正指数，再说任意固定 α<ln 2 都可以沿用同一上界关系。冻结命题保留后者的全部指数与最终截点。正 x 上可在平均值和部分和之间双向乘除 x。若把原句理解为仅承接正指数，α≤0 仍由 t₂(n)≤n 自动成立。这一开区间上全称大 O 与全称小 o 也彼此蕴含，反向利用 α 和 ln 2 之间的较强指数。原刊的独立式（3）及阶乘问题另有自己的论域。固定 Palomar 源码和公开登记进一步定位了对本目标的数学否证方向。",
+  "source_digest": "3ae3e7a7dadb3c6544b7c402301b0549645789e852297e7cb4d19b453801e62a",
+  "target_id": "proposition"
+}
